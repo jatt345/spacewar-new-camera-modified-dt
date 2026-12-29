@@ -83,6 +83,8 @@ ro.bluetooth.powerstats.disable=true
 # Camera
 persist.vendor.camera.eis.enable=1
 persist.vendor.camera.is_type=4
+persist.vendor.camera.aux.packagelist=*
+persist.camera.aux.packagelist=*
 persist.vendor.farf.enable=0
 persist.vendor.qdsp.log.disable=1
 persist.vendor.camera.isp.debug=0
