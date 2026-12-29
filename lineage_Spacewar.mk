@@ -12,6 +12,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from Spacewar device
 $(call inherit-product, device/nothing/Spacewar/device.mk)
 
+# Avoid overriding Spacewar fingerprint with Lunaris generic bluejay spoof
+# (must be set BEFORE inheriting common_full_phone.mk / lunaris.mk)
+TARGET_ENABLE_FP_OVERRIDE := false
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -29,9 +33,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-nothing
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=Spacewar \
     BuildFingerprint="Nothing/Spacewar/Spacewar:15/AQ3A.240929.001/2604161140:user/release-keys"
-
-# Avoid overriding Spacewar fingerprint with Lunaris generic bluejay spoof
-TARGET_ENABLE_FP_OVERRIDE := false
 
 # Blur
 TARGET_ENABLE_BLUR := true
