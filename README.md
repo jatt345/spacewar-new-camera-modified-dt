@@ -91,6 +91,8 @@ mka bacon
 
 > **Note if `checkpolicy` fails on Android 16.2:** `sepolicy/private/ntcamera_glyph.te` includes `platform_app_36` (from upstream `17.0`). If `mka` reports `unknown type platform_app_36`, change `{ priv_app platform_app platform_app_36 }` to `{ priv_app platform_app }`.
 
+> **Note if building kernel on Android 16.2:** BoardConfig.mk sets `TARGET_KERNEL_CLANG_VERSION := r596125` (from upstream `17.0`). If that clang prebuilt isn't in `prebuilts/clang/host/linux-x86/`, switch it to the version shipped in your Lunaris-AOSP tree.
+
 ### 5. On-device test checklist
 - [ ] Cold boot succeeds with `ro.control_privapp_permissions=enforce` (no privapp bootloop)
 - [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
