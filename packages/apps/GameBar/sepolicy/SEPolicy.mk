@@ -1,0 +1,10 @@
+# GameBar sepolicy
+
+GAMEBAR_SEPOLICY_PATH := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
+
+BOARD_VENDOR_SEPOLICY_DIRS += \
+     $(GAMEBAR_SEPOLICY_PATH)/vendor
+PRODUCT_PRIVATE_SEPOLICY_DIRS += \
+     $(GAMEBAR_SEPOLICY_PATH)/private
+PRODUCT_PUBLIC_SEPOLICY_DIRS += \
+     $(GAMEBAR_SEPOLICY_PATH)/public

@@ -1,0 +1,43 @@
+# Nothing Phone (1) (`Spacewar`) — LunarisOS Camera Stock Parity DT
+
+Fork of [`crdroidandroid/android_device_nothing_Spacewar`](https://github.com/crdroidandroid/android_device_nothing_Spacewar) (`17.0` branch) with stock **Nothing OS V3.2 (`Spacewar_V3.2-260618-1045`)** camera parity fixes.
+
+## Huge Thanks & Credits
+- **Massive thanks to MySelly (`@myselly` / [MySelly's Stuffs](https://t.me/mysellyschat))** — this entire device tree, bringup, and all the hard hardware work belongs to MySelly and the crDroid/LineageOS contributors! All original SPDX/copyright headers and commit history are preserved.
+- Thanks to **crDroid Android** and **The LineageOS Project** for the upstream Spacewar tree.
+- Nothing Camera and stock Spacewar V3.2 firmware belong to **Nothing Technology Limited**.
+
+## What Changed (branch `17.0`)
+Cross-checked directly against extracted stock Nothing OS V3.2 (`system.img`, `system_ext.img`, `product.img`, `vendor.img`, `odm.img`):
+
+1. **`properties/vendor.prop`** — Removed 7 camera overrides that are **not** present in stock Nothing OS V3.2:
+   - `persist.vendor.camera.mfnr.enable=0`
+   - `persist.vendor.camera.mfsr.enable=0`
+   - `persist.vendor.camera.ai_sharpness=0`
+   - `persist.vendor.camera.sharpness=0`
+   - `persist.vendor.camera.edge_enhancement=0`
+   - `persist.vendor.camera.llvd.enable=0`
+   - `persist.vendor.camera.enableUBWC=0`
+2. **`properties/system.prop`** — Matched stock Nothing OS V3.2:
+   - Updated `ro.build.nothing.feature.base` → `0xe24800001004458438124a040106b4247b97ffL`
+   - Updated `ro.build.nothing.feature.diff.device.Spacewar` → `0x82000000440000401aa4142ac041a032c34800L`
+   - Added `ro.camerax.extensions.enabled=true`
+   - Added `vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.nothing.ois.cal,com.nothing.camera`
+   - Added `persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera`
+   - Kept `camera.disable_zsl_mode=true` (confirmed stock in V3.2 `android.hardware.camera.provider@2.4-service_64.rc`)
+3. **`rootdir/etc/init.Spacewar.camera.rc`** — Restored stock `/dev/cpuset/camera-daemon` setup on `sys.boot_completed=1` (`cpus 0-7`, `mems 0`, `chown cameraserver:cameraserver`, `chmod 0660 .../tasks`).
+4. **`device.mk`** — Copies `privapp-permissions-NTCamera.xml` and `NTCamera-google-permissions.xml` to `$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/` (matching stock V3.2). *(Note: keep this on the same partition where `NTCamera.apk` is installed.)*
+
+Upstream `sepolicy/vendor/file_contexts` already includes `same_process_hal_file:s0` labels for all 16 `libarcsoft_*.so`, `libcamxextension_night.so`, and `libcamxextension_algo.so`.
+
+
+### Additional Parity Fixes (verified on Spacewar NOS 5.0 vendor/odm)
+- **`properties/system.prop`**:
+  - Set `media.settings.xml=/vendor//etc/media_profiles_vendor.xml` (double slash so Qualcomm `libmedia` loads Spacewar's vendor camcorder profiles instead of falling back to generic `media_profiles_V1_0.xml`, fixing 0.6x/Macro video and 4K recording).
+  - Expanded `vendor.camera.aux.packagelist` to `org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin`.
+- **`configs/sysconfig/hiddenapi-whitelist-NTCamera.xml`** (installed by `device.mk` to `$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/`):
+  - Added `<hidden-api-whitelisted-app package="com.nothing.camera" />` so re-signed builds allow Night Mode / Super-Resolution reflection into hidden `CameraMetadataNative.{set,getMetadataPtr}`.
+- **Device identity reminder**: Do not spoof `ro.product.model` (`A063`) or `ro.product.manufacturer` (`Nothing`) (or their `vendor` equivalents) — `libmorpho_MotionSensor` crashes (`SIGILL`) and ArcSoft Night Mode fails (`ARC_SN_Init -999` / `SIGSEGV`) otherwise.
+## Notes
+- This repo contains **device tree source & commits only** (no prebuilt closed-source APKs committed).
+- Verified safe against Android 16/17 privapp/Treble/manifest rules; needs a ROM build and on-device testing (`0.6x`/`1x`/`2x`, dual-cam Portrait, `4K30`, Slo-Mo, Time-Lapse).
