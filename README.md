@@ -47,6 +47,14 @@ Upstream `sepolicy/vendor/file_contexts` already includes `same_process_hal_file
 - **`configs/media/media_profiles_vendor.xml`**: Synced exact stock V3.2 / NOS 5.0 file (`55,680` bytes), restoring the missing `heaacps` `AudioEncoderCap` (`128000` bps, `44100–48000` Hz, 2ch).
 - **`rootdir/etc/init.Spacewar.camera.rc`**: Changed `task_profiles` from `MaxPerformance` → `HighPerformance` and added `setprop camera.disable_zsl_mode true` on `sys.boot_completed=1` (matching stock V3.2 & NOS 5.0 verbatim).
 - **`properties/vendor.prop`**: Kept `persist.vendor.camera.aux.packagelist=*` and `persist.camera.aux.packagelist=*` for AOSP/LunarisOS compatibility (so GCam/Aperture/third-party camera apps keep auxiliary lens access alongside `com.nothing.camera`).
+
+### Lunaris-AOSP (`16.2`) Compatibility Updates
+Cross-checked against `Lunaris-AOSP/vendor_lineage` and `Lunaris-AOSP/frameworks_av` (`16.2` branch):
+- **`device.mk`**: Changed `inherit-product` → `inherit-product-if-exists` for `vendor/bcr/bcr.mk` so it works cleanly with `Lunaris-AOSP`'s `WITH_BCR` flag.
+- **`lineage_Spacewar.mk`**: Added `TARGET_ENABLE_FP_OVERRIDE := false` so `vendor/lineage/config/lunaris.mk` does not clobber Spacewar's `BuildFingerprint` with the generic `bluejay_beta` override (builders who want it can re-enable it).
+- **`lineage.dependencies`**: Added Lunaris/Lineage `breakfast` dependency list pointing `vendor/bcr` to `Lunaris-AOSP/vendor_bcr` and Spacewar hardware/kernel/vendor trees to upstream.
+- Verified `soong_config_set` camera hooks in `device.mk` (`camera.override_format_from_reserved`, `libcameraservice.ext_lib`, `camera.package_name`) match `Lunaris-AOSP/frameworks_av` (`16.2`) verbatim.
+- Verified `ro.control_privapp_permissions=enforce` safety: `privapp-permissions-NTCamera.xml` and `hiddenapi-whitelist-NTCamera.xml` are installed to `system/etc/` alongside `NTCamera.apk`.
 ## Notes
 - This repo contains **device tree source & commits only** (no prebuilt closed-source APKs committed).
 - Verified safe against Android 16/17 privapp/Treble/manifest rules; needs a ROM build and on-device testing (`0.6x`/`1x`/`2x`, dual-cam Portrait, `4K30`, Slo-Mo, Time-Lapse).

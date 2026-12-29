@@ -30,6 +30,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=Spacewar \
     BuildFingerprint="Nothing/Spacewar/Spacewar:15/AQ3A.240929.001/2604161140:user/release-keys"
 
+# Avoid overriding Spacewar fingerprint with Lunaris generic bluejay spoof
+TARGET_ENABLE_FP_OVERRIDE := false
+
 # Blur
 TARGET_ENABLE_BLUR := true
 

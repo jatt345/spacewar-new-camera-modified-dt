@@ -16,7 +16,7 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 $(call inherit-product, vendor/nothing/Spacewar/Spacewar-vendor.mk)
 
 # BCR
-$(call inherit-product, vendor/bcr/bcr.mk)
+$(call inherit-product-if-exists, vendor/bcr/bcr.mk)
 
 # NT Camera
 $(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
