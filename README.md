@@ -1,6 +1,8 @@
-# Nothing Phone (1) (`Spacewar`) — LunarisOS Camera Stock Parity DT
+# Spacewar New Camera Modified DT (WIP)
 
-Fork of [`crdroidandroid/android_device_nothing_Spacewar`](https://github.com/crdroidandroid/android_device_nothing_Spacewar) (`17.0` branch) with stock **Nothing OS V3.2 (`Spacewar_V3.2-260618-1045`)** camera parity fixes.
+> **Work in progress — NOT LunarisOS-ready yet.** This tree still needs additional work and on-device ROM build testing before it can be used as a drop-in LunarisOS device tree.
+
+Based on [crdroidandroid/android_device_nothing_Spacewar](https://github.com/crdroidandroid/android_device_nothing_Spacewar) (17.0 branch) with stock **Nothing OS V3.2 (Spacewar_V3.2-260618-1045)** camera parity fixes.
 
 ## Huge Thanks & Credits
 - **Massive thanks to MySelly (`@myselly` / [MySelly's Stuffs](https://t.me/mysellyschat))** — this entire device tree, bringup, and all the hard hardware work belongs to MySelly and the crDroid/LineageOS contributors! All original SPDX/copyright headers and commit history are preserved.
