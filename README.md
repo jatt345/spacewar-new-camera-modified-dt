@@ -36,7 +36,7 @@ Upstream `sepolicy/vendor/file_contexts` already includes `same_process_hal_file
 ### Additional Parity Fixes (verified on Spacewar NOS 5.0 vendor/odm)
 - **`properties/system.prop`**:
   - Set `media.settings.xml=/vendor//etc/media_profiles_vendor.xml` (double slash so Qualcomm `libmedia` loads Spacewar's vendor camcorder profiles instead of falling back to generic `media_profiles_V1_0.xml`, fixing 0.6x/Macro video and 4K recording).
-  - Expanded `vendor.camera.aux.packagelist` to `org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin`.
+  - Expanded `vendor.camera.aux.packagelist` to `org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin,com.snapchat.android`.
 - **`configs/sysconfig/hiddenapi-whitelist-NTCamera.xml`** (installed by `device.mk` to `$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/`):
   - Added `<hidden-api-whitelisted-app package="com.nothing.camera" />` so re-signed builds allow Night Mode / Super-Resolution reflection into hidden `CameraMetadataNative.{set,getMetadataPtr}`.
 - **Device identity reminder**: Do not spoof `ro.product.model` (`A063`) or `ro.product.manufacturer` (`Nothing`) (or their `vendor` equivalents) — `libmorpho_MotionSensor` crashes (`SIGILL`) and ArcSoft Night Mode fails (`ARC_SN_Init -999` / `SIGSEGV`) otherwise.
