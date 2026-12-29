@@ -59,6 +59,46 @@ Cross-checked against `Lunaris-AOSP/vendor_lineage` and `Lunaris-AOSP/frameworks
 ### In-Camera Glyph & Recording Light Support
 - **`sepolicy/vendor/genfs_contexts`**: Added `u:object_r:sysfs_glyph_cam:s0` labels for `aw210xx_led/all_white_leds_br` (matching existing `video_leds_effect` and `rear_cam_leds_effect` labels already allowed in `sepolicy/private/ntcamera_glyph.te`).
 - Paired with `com.nothing.spacewar.GlyphBridge` wired into `LedController` inside `NTCamera.apk` (recording light scene `1` → `video_leds_effect`; fill light / countdown timer scenes `2/3/4/5/7` → `all_white_leds_br`; `releaseAllSession()` → `allOff()`).
+
+## Builder Instructions (Lunaris-AOSP `16.2`)
+
+> **Important:** Do **not** commit proprietary APKs (`NTCamera.apk`) to public GitHub repos. Obtain the patched `NTCamera.apk` + `privapp-permissions-NTCamera.xml` privately from the maintainer's camera pack.
+
+### 1. Sync Lunaris-AOSP
+```bash
+repo init -u https://github.com/Lunaris-AOSP/android -b 16.2 --git-lfs
+repo sync -c --no-clone-bundle --no-tags -j$(nproc --all)
+```
+
+### 2. Clone this device tree
+```bash
+rm -rf device/nothing/Spacewar
+git clone -b 17.0 https://github.com/jatt345/spacewar-new-camera-modified-dt device/nothing/Spacewar
+```
+
+### 3. Set up `vendor/nothing/camera`
+- Start from `crdroidandroid/vendor_nothing_camera-Spacewar` (so `NTCamera-google-permissions.xml` is kept).
+- Replace `proprietary/system/priv-app/NTCamera/NTCamera.apk` and `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` (which includes `<hidden-api-whitelisted-app package="com.nothing.camera" />`) with the files from the maintainer's pack.
+- Keep `NTCamera.apk` on the **`system`** partition so it matches `privapp-permissions-NTCamera.xml` and `hiddenapi-whitelist-NTCamera.xml`.
+- In `Android.bp`: use `presigned: true`, `privileged: true`, `overrides: ["Aperture", "Camera2", "Snap"]`, `dex_preopt: { enabled: false }`, and `optional_uses_libs: ["libcdsprpc.so", "libOpenCL.so"]`.
+
+### 4. Build
+```bash
+. build/envsetup.sh
+breakfast Spacewar
+mka bacon
+```
+
+> **Note if `checkpolicy` fails on Android 16.2:** `sepolicy/private/ntcamera_glyph.te` includes `platform_app_36` (from upstream `17.0`). If `mka` reports `unknown type platform_app_36`, change `{ priv_app platform_app platform_app_36 }` to `{ priv_app platform_app }`.
+
+### 5. On-device test checklist
+- [ ] Cold boot succeeds with `ro.control_privapp_permissions=enforce` (no privapp bootloop)
+- [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
+- [ ] Portrait mode captures & saves cleanly
+- [ ] Video `1080p ↔ 4K` and `30 ↔ 60 FPS` switches clear the viewfinder blur cleanly
+- [ ] Night mode & Super-Resolution work without hidden-API or ArcSoft crashes
+- [ ] In-camera recording light (`video_leds_effect`) & Glyph fill light / timer (`all_white_leds_br`) toggle cleanly
+- [ ] Snapchat (`com.snapchat.android`), GCam, and Aperture still see auxiliary lenses
 ## Notes
 - This repo contains **device tree source & commits only** (no prebuilt closed-source APKs committed).
 - Verified safe against Android 16/17 privapp/Treble/manifest rules; needs a ROM build and on-device testing (`0.6x`/`1x`/`2x`, dual-cam Portrait, `4K30`, Slo-Mo, Time-Lapse).
