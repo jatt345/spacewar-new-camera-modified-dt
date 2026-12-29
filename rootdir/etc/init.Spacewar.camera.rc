@@ -1,4 +1,7 @@
 on property:sys.boot_completed=1
+    setprop camera.disable_zsl_mode true
+    # Add a cpuset for the camera daemon
+    # We want all cores for camera
     mkdir /dev/cpuset/camera-daemon
     write /dev/cpuset/camera-daemon/cpus 0-7
     write /dev/cpuset/camera-daemon/mems 0
@@ -15,4 +18,4 @@ service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provid
     group audio camera input drmrpc oem_2907
     ioprio rt 4
     capabilities SYS_NICE
-    task_profiles CameraServiceCapacity MaxPerformance
+    task_profiles CameraServiceCapacity HighPerformance
