@@ -55,6 +55,10 @@ Cross-checked against `Lunaris-AOSP/vendor_lineage` and `Lunaris-AOSP/frameworks
 - **`lineage.dependencies`**: Added Lunaris/Lineage `breakfast` dependency list pointing `vendor/bcr` to `Lunaris-AOSP/vendor_bcr` and Spacewar hardware/kernel/vendor trees to upstream.
 - Verified `soong_config_set` camera hooks in `device.mk` (`camera.override_format_from_reserved`, `libcameraservice.ext_lib`, `camera.package_name`) match `Lunaris-AOSP/frameworks_av` (`16.2`) verbatim.
 - Verified `ro.control_privapp_permissions=enforce` safety: `privapp-permissions-NTCamera.xml` and `hiddenapi-whitelist-NTCamera.xml` are installed to `system/etc/` alongside `NTCamera.apk`.
+
+### In-Camera Glyph & Recording Light Support
+- **`sepolicy/vendor/genfs_contexts`**: Added `u:object_r:sysfs_glyph_cam:s0` labels for `aw210xx_led/all_white_leds_br` (matching existing `video_leds_effect` and `rear_cam_leds_effect` labels already allowed in `sepolicy/private/ntcamera_glyph.te`).
+- Paired with `com.nothing.spacewar.GlyphBridge` wired into `LedController` inside `NTCamera.apk` (recording light scene `1` → `video_leds_effect`; fill light / countdown timer scenes `2/3/4/5/7` → `all_white_leds_br`; `releaseAllSession()` → `allOff()`).
 ## Notes
 - This repo contains **device tree source & commits only** (no prebuilt closed-source APKs committed).
 - Verified safe against Android 16/17 privapp/Treble/manifest rules; needs a ROM build and on-device testing (`0.6x`/`1x`/`2x`, dual-cam Portrait, `4K30`, Slo-Mo, Time-Lapse).
