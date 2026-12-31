@@ -77,20 +77,12 @@ git clone -b 17.0 https://github.com/jatt345/spacewar-new-camera-modified-dt dev
 ```
 
 ### 3. Set up `vendor/nothing/camera` (1 command)
-Start from `crdroidandroid/vendor_nothing_camera-Spacewar` (so `NTCamera-google-permissions.xml` is kept):
+`lineage.dependencies` already points `vendor/nothing/camera` to [jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar) (all XMLs and `Android.bp` are pre-configured; `NTCamera-google-permissions.xml` is kept).
+Just clone it (if `breakfast` hasn't yet) and fetch `NTCamera.apk` (`v27`) from Releases:
 ```bash
-git clone https://github.com/crdroidandroid/vendor_nothing_camera-Spacewar.git vendor/nothing/camera
+git clone -b 17.0 https://github.com/jatt345/vendor_nothing_camera-Spacewar.git vendor/nothing/camera
+bash vendor/nothing/camera/fetch_apk.sh
 ```
-Then unzip the maintainer's pack and run the included setup script pointing at your ROM root:
-```bash
-unzip spacewar_lunaris_nothing_camera_pack.zip -d /tmp/ntcam_pack
-bash /tmp/ntcam_pack/vendor_nothing_camera/setup_vendor_camera.sh /path/to/rom_source
-```
-This automatically:
-- Copies `proprietary/system/priv-app/NTCamera/NTCamera.apk` (`v27`, stays on **`system`**)
-- Copies `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` (with `<hidden-api-whitelisted-app package="com.nothing.camera" />`)
-- Copies `Android.bp` (`presigned: true`, `privileged: true`, `overrides: ["Aperture", "Camera2", "Snap"]`, `dex_preopt: { enabled: false }`, `optional_uses_libs: ["libcdsprpc.so", "libOpenCL.so"]`)
-- Leaves `NTCamera-google-permissions.xml` untouched and verifies all checks.
 
 ### 4. Build
 ```bash
