@@ -43,6 +43,8 @@ echo 1        > /proc/sys/kernel/sched_conservative_pl
 
 echo 0-1 > /dev/cpuset/background/cpus
 echo 0-2 > /dev/cpuset/system-background/cpus
+[ -f /dev/cpuctl/background/cpu.uclamp.max ] && echo 50 > /dev/cpuctl/background/cpu.uclamp.max
+[ -f /dev/cpuctl/system-background/cpu.uclamp.max ] && echo 50 > /dev/cpuctl/system-background/cpu.uclamp.max
 echo 0-3 > /dev/cpuset/restricted/cpus
 echo 0-7 > /dev/cpuset/foreground/cpus
 
