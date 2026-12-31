@@ -78,7 +78,7 @@ git clone -b 17.0 https://github.com/jatt345/spacewar-new-camera-modified-dt dev
 
 ### 3. Set up `vendor/nothing/camera` (1 command)
 `lineage.dependencies` already points `vendor/nothing/camera` to [jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar) (all XMLs and `Android.bp` are pre-configured; `NTCamera-google-permissions.xml` is kept).
-Just clone it (if `breakfast` hasn't yet) and fetch `NTCamera.apk` (`v27`) from Releases:
+Just clone it (if `breakfast` hasn't yet) and fetch the latest `NTCamera.apk` release (currently `v31`):
 ```bash
 git clone -b 17.0 https://github.com/jatt345/vendor_nothing_camera-Spacewar.git vendor/nothing/camera
 bash vendor/nothing/camera/fetch_apk.sh
@@ -96,6 +96,7 @@ mka bacon
 - [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
 - [ ] Portrait mode captures & saves cleanly
 - [ ] Video & Time-Lapse `1080p ↔ 4K` and `30 ↔ 60 FPS` switches clear the viewfinder blur cleanly
+- [ ] Smooth `1x ↔ 2x` animated zoom works on viewfinder buttons without snapping
 - [ ] Night mode & Super-Resolution work without hidden-API or ArcSoft crashes
 - [ ] In-camera recording light (`video_leds_effect`) & Glyph fill light / timer (`all_white_leds_br`) toggle cleanly
 - [ ] Snapchat (`com.snapchat.android`), GCam, and Aperture still see auxiliary lenses
