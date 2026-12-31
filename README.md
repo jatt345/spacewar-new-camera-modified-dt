@@ -76,11 +76,21 @@ rm -rf device/nothing/Spacewar
 git clone -b 17.0 https://github.com/jatt345/spacewar-new-camera-modified-dt device/nothing/Spacewar
 ```
 
-### 3. Set up `vendor/nothing/camera`
-- Start from `crdroidandroid/vendor_nothing_camera-Spacewar` (so `NTCamera-google-permissions.xml` is kept).
-- Replace `proprietary/system/priv-app/NTCamera/NTCamera.apk` and `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` (which includes `<hidden-api-whitelisted-app package="com.nothing.camera" />`) with the files from the maintainer's pack.
-- Keep `NTCamera.apk` on the **`system`** partition so it matches `privapp-permissions-NTCamera.xml` and `hiddenapi-whitelist-NTCamera.xml`.
-- In `Android.bp`: use `presigned: true`, `privileged: true`, `overrides: ["Aperture", "Camera2", "Snap"]`, `dex_preopt: { enabled: false }`, and `optional_uses_libs: ["libcdsprpc.so", "libOpenCL.so"]`.
+### 3. Set up `vendor/nothing/camera` (1 command)
+Start from `crdroidandroid/vendor_nothing_camera-Spacewar` (so `NTCamera-google-permissions.xml` is kept):
+```bash
+git clone https://github.com/crdroidandroid/vendor_nothing_camera-Spacewar.git vendor/nothing/camera
+```
+Then unzip the maintainer's pack and run the included setup script pointing at your ROM root:
+```bash
+unzip spacewar_lunaris_nothing_camera_pack.zip -d /tmp/ntcam_pack
+bash /tmp/ntcam_pack/vendor_nothing_camera/setup_vendor_camera.sh /path/to/rom_source
+```
+This automatically:
+- Copies `proprietary/system/priv-app/NTCamera/NTCamera.apk` (`v27`, stays on **`system`**)
+- Copies `proprietary/system/etc/permissions/privapp-permissions-NTCamera.xml` (with `<hidden-api-whitelisted-app package="com.nothing.camera" />`)
+- Copies `Android.bp` (`presigned: true`, `privileged: true`, `overrides: ["Aperture", "Camera2", "Snap"]`, `dex_preopt: { enabled: false }`, `optional_uses_libs: ["libcdsprpc.so", "libOpenCL.so"]`)
+- Leaves `NTCamera-google-permissions.xml` untouched and verifies all checks.
 
 ### 4. Build
 ```bash
@@ -89,15 +99,11 @@ breakfast Spacewar
 mka bacon
 ```
 
-> **Note if `checkpolicy` fails on Android 16.2:** `sepolicy/private/ntcamera_glyph.te` includes `platform_app_36` (from upstream `17.0`). If `mka` reports `unknown type platform_app_36`, change `{ priv_app platform_app platform_app_36 }` to `{ priv_app platform_app }`.
-
-> **Note if building kernel on Android 16.2:** BoardConfig.mk sets `TARGET_KERNEL_CLANG_VERSION := r596125` (from upstream `17.0`). If that clang prebuilt isn't in `prebuilts/clang/host/linux-x86/`, switch it to the version shipped in your Lunaris-AOSP tree.
-
 ### 5. On-device test checklist
 - [ ] Cold boot succeeds with `ro.control_privapp_permissions=enforce` (no privapp bootloop)
 - [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
 - [ ] Portrait mode captures & saves cleanly
-- [ ] Video `1080p ↔ 4K` and `30 ↔ 60 FPS` switches clear the viewfinder blur cleanly
+- [ ] Video & Time-Lapse `1080p ↔ 4K` and `30 ↔ 60 FPS` switches clear the viewfinder blur cleanly
 - [ ] Night mode & Super-Resolution work without hidden-API or ArcSoft crashes
 - [ ] In-camera recording light (`video_leds_effect`) & Glyph fill light / timer (`all_white_leds_br`) toggle cleanly
 - [ ] Snapchat (`com.snapchat.android`), GCam, and Aperture still see auxiliary lenses
