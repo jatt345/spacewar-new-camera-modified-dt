@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<config>
-    <!-- NTCam's night / super-resolution path reflects into hidden CameraMetadataNative methods (set, getMetadataPtr).
-         On Nothing OS it is platform-signed; re-signed builds need the per-package allowlist on Spacewar. -->
-    <hidden-api-whitelisted-app package="com.nothing.camera" />
-</config>

@@ -1,5 +1,4 @@
 on property:sys.boot_completed=1
-    setprop camera.disable_zsl_mode true
     # Add a cpuset for the camera daemon
     # We want all cores for camera
     mkdir /dev/cpuset/camera-daemon

@@ -1,2 +1,1 @@
-# Process and system statistics files
-/proc/stat                                   u:object_r:proc_stat:s0
+# GameBar vendor file contexts

@@ -10,9 +10,6 @@ persist.bluetooth.leaudio.notify.idle.during.call=true
 persist.bluetooth.leaudio_offload.disabled=false
 ro.bluetooth.leaudio_offload.supported=true
 
-# Dalvik
-dalvik.vm.dex2oat64.enabled=true
-
 # DPM
 persist.vendor.dpm.feature=11
 

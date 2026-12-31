@@ -23,6 +23,8 @@ TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
 TARGET_CUSTOM_UDFPS := true
 BYPASS_CHARGE_SUPPORTED := false
+HBM_SUPPORTED := false
+SURFACE_FLINGER_BOOST := true
 
 # Inherit some common Lineage / Lunaris stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)

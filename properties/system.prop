@@ -22,10 +22,8 @@ ro.sf.blurs_are_expensive=1
 
 # Camera
 camera.disable_zsl_mode=true
-ro.com.google.lens.oem_camera_package=com.nothing.camera
 ro.camerax.extensions.enabled=true
 vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin,com.snapchat.android
-persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera
 
 # CNE
 persist.vendor.cne.feature=1
@@ -37,9 +35,6 @@ vendor.post_boot.parsed=1
 debug.sf.enable_hwc_vds=1
 persist.sys.sf.native_mode=260
 sys.brightness.disable_gamma_conversion=true
-
-# Fingerprint
-ro.bootloader.locked=0
 
 # IMS
 persist.data.iwlan=1
@@ -54,7 +49,6 @@ persist.radio.data_ltd_sys_ind=1
 persist.radio.data_con_rprt=1
 persist.radio.rat_on=combine
 persist.radio.VT_HYBRID_ENABLE=1
-persist.sys.strictmode.disable=true
 persist.vendor.ims.enabled=1
 persist.vendor.ims.enable_ims=1
 persist.vendor.radio.calls.on.ims=1

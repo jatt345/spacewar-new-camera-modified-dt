@@ -1,22 +1,22 @@
 [
   {
     "repository": "crdroidandroid/android_hardware_nothing",
-    "target_path": "hardware/nothing"
+    "target_path": "hardware/nothing",
+    "branch": "17.0"
   },
   {
     "repository": "crdroidandroid/android_kernel_nothing_sm7325",
-    "target_path": "kernel/nothing/sm7325"
+    "target_path": "kernel/nothing/sm7325",
+    "branch": "17.0"
   },
   {
     "repository": "crdroidandroid/proprietary_vendor_nothing_Spacewar",
-    "target_path": "vendor/nothing/Spacewar"
+    "target_path": "vendor/nothing/Spacewar",
+    "branch": "17.0"
   },
   {
     "repository": "jatt345/vendor_nothing_camera-Spacewar",
-    "target_path": "vendor/nothing/camera"
-  },
-  {
-    "repository": "Lunaris-AOSP/vendor_bcr",
-    "target_path": "vendor/bcr"
+    "target_path": "vendor/nothing/camera",
+    "branch": "17.0"
   }
 ]
