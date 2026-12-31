@@ -13,11 +13,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/nothing/Spacewar/device.mk)
 
 # Lunaris-AOSP build flags (must be set BEFORE inheriting common_full_phone.mk / lunaris.mk)
+WITH_GMS := true
+WITH_GMS_COMMS_SUITE := false
+WITH_BCR := true
 TARGET_ENABLE_FP_OVERRIDE := false
 TARGET_ENABLE_BLUR := true
+TARGET_OPTIMIZED_DEXOPT := true
 TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
-TARGET_CUSTOM_UDFPS := false
+TARGET_CUSTOM_UDFPS := true
 BYPASS_CHARGE_SUPPORTED := false
 
 # Inherit some common Lineage / Lunaris stuff.
