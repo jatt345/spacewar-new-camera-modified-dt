@@ -91,8 +91,8 @@ Then sync the full ROM tree:
 repo sync -c --no-clone-bundle --no-tags -j$(nproc --all)
 ```
 
-### 3. Fetch `NTCamera.apk` (`v31` release)
-`vendor/nothing/camera` ([jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar)) already includes `Android.bp`, `nothing-camera.mk`, `privapp-permissions-NTCamera.xml`, `NTCamera-google-permissions.xml`, and `nothing-hiddenapi-package-allowlist.xml`. Fetch and verify the `v31` `NTCamera.apk` release asset before building:
+### 3. Fetch `NTCamera.apk` (`v46` release)
+`vendor/nothing/camera` ([jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar)) already includes `Android.bp`, `nothing-camera.mk`, `privapp-permissions-NTCamera.xml`, `NTCamera-google-permissions.xml`, and `nothing-hiddenapi-package-allowlist.xml`. Fetch and verify the `v46` `NTCamera.apk` release asset before building:
 ```bash
 bash vendor/nothing/camera/fetch_apk.sh
 ```
@@ -109,7 +109,10 @@ mka bacon
 - [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
 - [ ] Portrait mode captures & saves cleanly
 - [ ] Video & Time-Lapse `1080p ↔ 4K` and `30 ↔ 60 FPS` switches clear the viewfinder blur cleanly
-- [ ] Smooth `1x ↔ 2x` animated zoom works on viewfinder buttons without snapping
+- [ ] Smooth 1x ↔ 2x animated zoom works on viewfinder buttons without snapping
+- [ ] Watermark toggle & both watermark styles (Border / Classic) save accurately
+- [ ] Presets & Filters (e.g. B&W) apply to captured photos
+- [ ] Motion Photo captures and plays cleanly
 - [ ] Night mode & Super-Resolution work without hidden-API or ArcSoft crashes
 - [ ] In-camera recording light (`video_leds_effect`) & Glyph fill light / timer (`all_white_leds_br`) toggle cleanly
 - [ ] Snapchat (`com.snapchat.android`), GCam, and Aperture still see auxiliary lenses
