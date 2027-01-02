@@ -79,6 +79,7 @@ Create `.repo/local_manifests/spacewar.xml` to map `device/nothing/Spacewar` and
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
     <project name="jatt345/spacewar-new-camera-modified-dt" path="device/nothing/Spacewar" remote="github" revision="17.0" />
+    <project name="crdroidandroid/android_hardware_dolby" path="hardware/dolby" remote="github" revision="17.0" />
     <project name="crdroidandroid/android_hardware_nothing" path="hardware/nothing" remote="github" revision="17.0" />
     <project name="crdroidandroid/android_kernel_nothing_sm7325" path="kernel/nothing/sm7325" remote="github" revision="17.0" />
     <project name="crdroidandroid/proprietary_vendor_nothing_Spacewar" path="vendor/nothing/Spacewar" remote="github" revision="17.0" />
