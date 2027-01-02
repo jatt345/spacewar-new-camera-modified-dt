@@ -245,10 +245,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
 # Dolby
-$(call inherit-product, hardware/nothing/dolby/dolby.mk)
-
-PRODUCT_PACKAGES += \
-    LunarisDolby
+$(call inherit-product, hardware/dolby/hidl/hidl.mk)
 
 # Display
 PRODUCT_COPY_FILES += \
