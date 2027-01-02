@@ -92,20 +92,15 @@ Then sync the full ROM tree:
 repo sync -c --no-clone-bundle --no-tags -j$(nproc --all)
 ```
 
-### 3. Fetch `NTCamera.apk` (`v46` release)
-`vendor/nothing/camera` ([jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar)) already includes `Android.bp`, `nothing-camera.mk`, `privapp-permissions-NTCamera.xml`, `NTCamera-google-permissions.xml`, and `nothing-hiddenapi-package-allowlist.xml`. `. build/envsetup.sh` automatically runs `vendor/nothing/camera/vendorsetup.sh` to fetch and SHA-256 verify `NTCamera.apk` (`v46`) if missing. To update or re-verify manually:
-```bash
-bash vendor/nothing/camera/fetch_apk.sh
-```
-
-### 4. Build
+### 3. Build
 ```bash
 . build/envsetup.sh
 breakfast Spacewar
 mka bacon
 ```
+> `. build/envsetup.sh` automatically runs `vendor/nothing/camera/vendorsetup.sh` to download and SHA-256 verify the latest `NTCamera.apk` (`v46`) into `vendor/nothing/camera/proprietary/system/priv-app/NTCamera/NTCamera.apk` if missing. *(If reusing an older synced tree that already has an earlier APK cached, run `bash vendor/nothing/camera/fetch_apk.sh` once to update to `v46`.)*
 
-### 5. On-device test checklist
+### 4. On-device test checklist
 - [ ] Cold boot succeeds with `ro.control_privapp_permissions=enforce` (no privapp bootloop)
 - [ ] `0.6x` / `1x` / `2x` lenses work in Photo & Video
 - [ ] Portrait mode captures & saves cleanly
