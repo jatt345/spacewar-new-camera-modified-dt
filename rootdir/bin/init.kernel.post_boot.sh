@@ -51,7 +51,7 @@ echo 0-7 > /dev/cpuset/foreground/cpus
 # ---- CPU governor: Silver (policy0) ----
 
 echo schedutil > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-echo 500       > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
+echo 0         > /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
 echo 10000     > /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
 echo 1152000   > /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_freq
 echo 691200    > /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq
@@ -66,7 +66,7 @@ echo 200          > /sys/devices/system/cpu/cpu_boost/input_boost_ms
 # ---- CPU governor: Gold (policy4) ----
 
 echo schedutil > /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-echo 500       > /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us
+echo 0         > /sys/devices/system/cpu/cpufreq/policy4/schedutil/up_rate_limit_us
 echo 5000      > /sys/devices/system/cpu/cpufreq/policy4/schedutil/down_rate_limit_us
 echo 1228800   > /sys/devices/system/cpu/cpufreq/policy4/schedutil/hispeed_freq
 echo 85        > /sys/devices/system/cpu/cpufreq/policy4/schedutil/hispeed_load
@@ -80,7 +80,7 @@ echo 1         > /sys/devices/system/cpu/cpufreq/policy4/schedutil/pl
 # ---- CPU governor: Prime (policy7) ----
 
 echo schedutil > /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
-echo 500       > /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us
+echo 0         > /sys/devices/system/cpu/cpufreq/policy7/schedutil/up_rate_limit_us
 echo 5000      > /sys/devices/system/cpu/cpufreq/policy7/schedutil/down_rate_limit_us
 echo 1324800   > /sys/devices/system/cpu/cpufreq/policy7/schedutil/hispeed_freq
 echo 85        > /sys/devices/system/cpu/cpufreq/policy7/schedutil/hispeed_load
