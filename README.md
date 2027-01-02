@@ -66,7 +66,7 @@ Cross-checked against `Lunaris-AOSP` `16.2` (`vendor_lineage`, `system_sepolicy`
 
 ## Builder Instructions (Lunaris-AOSP `16.2`)
 
-> **Important:** Lunaris-AOSP's `roomservice.py` prefixes `LineageOS/` to dependency repositories unless their paths are already declared in `.repo/local_manifests/`. Declare this device tree and all 4 Spacewar dependency repositories in a local manifest before syncing or running `breakfast`.
+> **Important:** Lunaris-AOSP's `roomservice.py` prefixes `LineageOS/` to dependency repositories unless their paths are already declared in `.repo/local_manifests/`. Declare this device tree and all 5 Spacewar dependency repositories in a local manifest before syncing or running `breakfast`.
 
 ### 1. Initialize Lunaris-AOSP
 ```bash
@@ -74,7 +74,7 @@ repo init -u https://github.com/Lunaris-AOSP/android -b 16.2 --git-lfs
 ```
 
 ### 2. Add `.repo/local_manifests/spacewar.xml`
-Create `.repo/local_manifests/spacewar.xml` to map `device/nothing/Spacewar` and all 4 dependency repositories to `remote="github"` on branch `revision="17.0"`:
+Create `.repo/local_manifests/spacewar.xml` to map `device/nothing/Spacewar` and all 5 dependency repositories to `remote="github"` on branch `revision="17.0"`:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
