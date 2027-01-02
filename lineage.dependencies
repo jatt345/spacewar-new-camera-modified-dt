@@ -1,5 +1,10 @@
 [
   {
+    "repository": "crdroidandroid/android_hardware_dolby",
+    "target_path": "hardware/dolby",
+    "branch": "17.0"
+  },
+  {
     "repository": "crdroidandroid/android_hardware_nothing",
     "target_path": "hardware/nothing",
     "branch": "17.0"
