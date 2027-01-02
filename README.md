@@ -93,7 +93,7 @@ repo sync -c --no-clone-bundle --no-tags -j$(nproc --all)
 ```
 
 ### 3. Fetch `NTCamera.apk` (`v46` release)
-`vendor/nothing/camera` ([jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar)) already includes `Android.bp`, `nothing-camera.mk`, `privapp-permissions-NTCamera.xml`, `NTCamera-google-permissions.xml`, and `nothing-hiddenapi-package-allowlist.xml`. Fetch and verify the `v46` `NTCamera.apk` release asset before building:
+`vendor/nothing/camera` ([jatt345/vendor_nothing_camera-Spacewar](https://github.com/jatt345/vendor_nothing_camera-Spacewar)) already includes `Android.bp`, `nothing-camera.mk`, `privapp-permissions-NTCamera.xml`, `NTCamera-google-permissions.xml`, and `nothing-hiddenapi-package-allowlist.xml`. `. build/envsetup.sh` automatically runs `vendor/nothing/camera/vendorsetup.sh` to fetch and SHA-256 verify `NTCamera.apk` (`v46`) if missing. To update or re-verify manually:
 ```bash
 bash vendor/nothing/camera/fetch_apk.sh
 ```
